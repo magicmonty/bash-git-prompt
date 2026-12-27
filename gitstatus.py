@@ -117,12 +117,12 @@ for st in status:
                 remote = ''.join([behind, ahead])
     elif st[0] == '?' and st[1] == '?':
         untracked.append(st)
+    elif 'U' in st[:2] or st[:2] in (('A', 'A'), ('D', 'D')):
+        conflicts.append(st)
     else:
-        if st[1] == 'M':
+        if st[1] != ' ':
             changed.append(st)
-        if st[0] == 'U':
-            conflicts.append(st)
-        elif st[0] != ' ':
+        if st[0] != ' ':
             staged.append(st)
 
 stashed = get_stash()

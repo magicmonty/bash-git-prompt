@@ -104,9 +104,9 @@ while IFS='' read -r line || [[ -n "${line}" ]]; do
       ?U) ((num_conflicts++)); break;;
       DD) ((num_conflicts++)); break;;
       AA) ((num_conflicts++)); break;;
-      #two character matches, first loop
-      ?M) ((num_changed++)) ;;
+      #two character matches, first loop (second column is the work tree)
       ?\ ) ;;
+      ??) ((num_changed++)) ;;
       #single character matches, second loop
       U) ((num_conflicts++)) ;;
       \ ) ;;
