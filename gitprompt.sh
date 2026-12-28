@@ -207,10 +207,15 @@ function gp_maybe_set_envar_to_path() {
 # recalculate them from scratch.
 
 git_prompt_reset() {
-  local var
-  for var in GIT_PROMPT_DIR __GIT_PROMPT_COLORS_FILE __PROMPT_COLORS_FILE __GIT_STATUS_CMD GIT_PROMPT_THEME_NAME; do
-    unset ${var}
-  done
+  # Default fills in unset colors, so discard overrides from the old theme.
+  if [[ -n "${GIT_PROMPT_THEME_NAME-}" && "${GIT_PROMPT_THEME_NAME}" != Default ]] &&
+     is_function unset_git_prompt_colors; then
+    unset_git_prompt_colors
+  fi
+
+  unset GIT_PROMPT_DIR __GIT_PROMPT_COLORS_FILE __PROMPT_COLORS_FILE __GIT_STATUS_CMD
+  unset GIT_PROMPT_THEME_NAME __GIT_PROMPT_THEME_FILE __GIT_PROMPT_THEME_FILE_LOADED
+  unset PROMPT_START PROMPT_END
 }
 
 # gp_format_exit_status RETVAL
